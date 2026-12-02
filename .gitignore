@@ -1,0 +1,31 @@
+# --- Secrets: robot login. Template is secrets.env.example ---
+secrets.env
+
+# --- Run output ---
+# recorded rosbags (patrol_node.py / GUI "Record")
+runs/
+rosbag2_*/
+*.db3
+*.mcap
+# scripts/doctor.sh --report output: paste it into an issue instead of committing it
+doctor-report.txt
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# --- colcon (if you build a workspace inside the repo) ---
+/build/
+/install/
+/log/
+
+# --- Editor / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
