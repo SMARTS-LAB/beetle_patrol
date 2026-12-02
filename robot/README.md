@@ -1,6 +1,7 @@
 # Robot-side patrol stack (BeetleBot, ROS 2 Jazzy)
 
-Files only; nothing here has been run on the robot.
+Deployed to the robot with `deploy.sh` and run there on 2026-10-28 (Nav2 lifecycle active, watchdog disarm measured at
+2.03 s). `start_base.sh` / `start_patrol.sh` are new in this repo and not yet run; see `../docs/KNOWN_ISSUES.md`.
 
 | File | Purpose |
 |---|---|
@@ -10,6 +11,8 @@ Files only; nothing here has been run on the robot.
 | `image_throttle.py`, `throttle_logic.py` | `/pi_camera/image_raw/compressed` -> `/patrol/camera/compressed` at max 5 Hz (`max_hz` param). |
 | `watchdog_logic.py`, `patrol_watchdog.py` | If armed and `/patrol/status` heartbeat is silent > 2 s: cancel Nav2 goals, publish False on `/explore/resume`, call `/lyra/disarm`. Once per outage. Never arms. |
 | `deploy.sh` | rsync only, to `~/patrol_ws/beetle_patrol_robot/`. Dry run by default; `--go` transfers. |
+| `start_base.sh` | On the robot: supplier base stack (`robot.launch.py mode:=teleop imu:=true camera:=true`) in the background; `--stop`. Log `~/patrol_logs/base.log` |
+| `start_patrol.sh` | On the robot: this launch file in the background (`--explore` to explore at once); `--stop`. Log `~/patrol_logs/patrol.log` |
 
 Tests (laptop): `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests`
 
@@ -20,7 +23,7 @@ waits for the `navigate_to_pose` server, so it cannot drive before Nav2 is activ
 
 ## Commands for the human (GATED: need the user present)
 1. Preview: `./deploy.sh` (dry run). Transfer: `./deploy.sh --go`.
-2. On robot, after `~/patrol_logs/start_base.sh`:
+2. On robot, after `~/patrol_ws/beetle_patrol_robot/start_base.sh` (or just run `start_patrol.sh`, which does the lines below):
    `source /opt/ros/jazzy/setup.bash; source ~/lyra_ws/install/setup.bash; source ~/patrol_ws/install/setup.bash`
    `ros2 launch ~/patrol_ws/beetle_patrol_robot/patrol_robot.launch.py` (add `explore:=true` to explore at once)
 3. Resume/pause exploring: `ros2 topic pub --once /explore/resume std_msgs/msg/Bool "{data: true}"`
