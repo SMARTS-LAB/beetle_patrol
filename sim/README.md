@@ -67,7 +67,7 @@ If a terminal does not have the env, it sits in a different ROS graph and sees n
 
 ```bash
 cd beetle_patrol
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ../.venv/bin/python -m pytest -q tests/test_sim_world.py
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests/test_sim_world.py
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /usr/bin/python3 -m pytest -q tests/test_sim_world.py   # also works
 ```
 
