@@ -35,7 +35,7 @@ settings (default: the lab files). `INTRUDER_DELAY` / `INTRUDER_REPEAT` (seconds
 ## Result (2026-11-09, about 8 minutes)
 
 32 zone decisions, 15 moving-object warnings, no failed goals. The LiDAR carried every warning; the camera never
-warned on its own, as designed. Captures are in `../../showcase/beetle_gazebo/`.
+warned on its own, as designed. Captures are in [`../media/gazebo/`](../media/gazebo/).
 
 ## Known limits
 
