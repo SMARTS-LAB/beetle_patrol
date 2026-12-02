@@ -11,7 +11,7 @@ Files only; nothing here has been run on the robot.
 | `watchdog_logic.py`, `patrol_watchdog.py` | If armed and `/patrol/status` heartbeat is silent > 2 s: cancel Nav2 goals, publish False on `/explore/resume`, call `/lyra/disarm`. Once per outage. Never arms. |
 | `deploy.sh` | rsync only, to `~/patrol_ws/beetle_patrol_robot/`. Dry run by default; `--go` transfers. |
 
-Tests (laptop): `cd beetle_patrol && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ../.venv/bin/python -m pytest -q tests`
+Tests (laptop): `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests`
 
 ## Explore pause convention
 explore_lite subscribes to `explore/resume` (std_msgs/Bool): True resumes, False pauses.
