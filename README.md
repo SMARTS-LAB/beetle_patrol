@@ -10,7 +10,7 @@ run can be recorded to a **rosbag**.
 (244 tests). Verified on the real robot: comms, arm/disarm, drive, watchdog, node + GUI running together,
 boxes turning green on entry. **Not yet verified on hardware:** a Nav2 goal reaching its target, autonomous
 mapping (`explore_lite`), a full patrol, moving-object warnings (the scan-to-map tf lookup is skipping scans),
-wheel-level E-STOP latency, odometry scale. The virtual boundary (geofence) is **not built yet**. See `../TODO.md`.
+wheel-level E-STOP latency, odometry scale. The virtual boundary (geofence) is **not built yet**. See [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md).
 
 **Test area:** a 3 m × 3 m lab floor, a fixed 3 × 3 grid of 1 m zones (`zones.yaml`, `dynamic.enabled: false`).
 
@@ -47,8 +47,8 @@ Jazzy's result message) with a 90 s timeout.
 ## Tests
 
 ```bash
-cd beetle_patrol
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ../.venv/bin/python -m pytest -q    # venv
+cd beetle_patrol    # the repo root
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q    # venv
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /usr/bin/python3 -m pytest -q       # the interpreter the node runs on
 ```
 The env var is required when ROS Humble is sourced (its pytest plugins need `lark`).
