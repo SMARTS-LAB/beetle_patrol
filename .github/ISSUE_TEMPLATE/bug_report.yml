@@ -1,0 +1,68 @@
+name: Bug report
+description: The patrol, GUI, simulator or robot behaves wrongly
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the robot did something unsafe, **E-STOP / disarm first**, then write it down here.
+        Check [docs/KNOWN_ISSUES.md](https://github.com/SMARTS-LAB/beetle_patrol/blob/main/docs/KNOWN_ISSUES.md): it may already be listed.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Real robot
+        - Gazebo warehouse (sim_gazebo/)
+        - Fake robot (sim/)
+        - Unit tests / CI
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      multiple: true
+      options:
+        - Zone choice / heatmap
+        - Nav2 goals / navigation
+        - Motion warning
+        - GUI
+        - E-STOP / arm / watchdog
+        - Mapping / explore_lite
+        - Rosbag recording / tools
+        - Install / doctor scripts
+        - Other
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. sim_gazebo/run_gazebo_sim.sh
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "patrol_node output, ~/patrol_logs/*.log on the robot, /tmp/beetle_gz_logs/*.log for Gazebo. Trim to the relevant part."
+      render: text
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor report
+      description: "`scripts/doctor.sh <laptop|sim|robot> --report doctor-report.txt`"
+      render: text
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: "`git describe --always --dirty`"
